@@ -11,6 +11,7 @@ export const sortRides = (rides: Ride[]): Ride[] => {
 };
 
 export function formatTime(minutes: number): string {
+  // console.log(minutes)
   const formattedMinutes = +minutes?.toFixed(0) || 0;
 
   if (formattedMinutes < 60) {

@@ -98,8 +98,10 @@ export const calculateDriverTimes = async ({
       const responseToUser = await fetch(
         `https://maps.googleapis.com/maps/api/directions/json?origin=${marker.latitude},${marker.longitude}&destination=${userLatitude},${userLongitude}&key=${directionsAPI}`,
       );
+      
       const dataToUser = await responseToUser.json();
-      const timeToUser = dataToUser.routes?.[0]?.legs?.[0].duration.value || 144; // Time in seconds
+      // console.log('dataToUser',dataToUser);
+      const timeToUser = dataToUser.routes?.[0]?.legs?.[0].duration.value || 1440; // Time in seconds
 
       const responseToDestination = await fetch(
         `https://maps.googleapis.com/maps/api/directions/json?origin=${userLatitude},${userLongitude}&destination=${destinationLatitude},${destinationLongitude}&key=${directionsAPI}`,

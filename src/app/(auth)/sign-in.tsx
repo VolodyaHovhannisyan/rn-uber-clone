@@ -5,7 +5,7 @@ import { icons, images } from '@/constants/index';
 import { useSignIn } from '@clerk/expo';
 import { Href, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Image, Pressable, ScrollView, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, Text, View } from 'react-native';
 
 
 export default function SignIn() {
@@ -27,7 +27,7 @@ export default function SignIn() {
       emailAddress: form.email,
       password: form.password,
     })
-    
+
     if (error) {
       console.error(JSON.stringify(error, null, 2))
 
@@ -64,7 +64,7 @@ export default function SignIn() {
             return
           }
 
-          const url = decorateUrl('/(root)/(auth)/home')
+          const url = decorateUrl('/(auth)/home')
           if (url.startsWith('http')) {
             window.location.href = url
           } else {
